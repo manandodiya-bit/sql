@@ -67,7 +67,7 @@ sql/
 │   ├── session_6.ipynb                # Interactive Jupyter Notebook
 │   └── database/
 │       └── sorting_db.db              # Populated SQLite database file
-└── Session 7/
+├── Session 7/
     ├── README.md                      # Aggregate functions, GROUP BY & NULL handling
     ├── session_7.sql                  # Complete SQL execution script (Tasks 1 - 5)
     ├── orders_aggregates_mysql.sql    # Dedicated MySQL 8.0+ production DDL & queries
@@ -76,6 +76,13 @@ sql/
     ├── session_7.ipynb                # Interactive Jupyter Notebook
     └── database/
         └── orders.db                  # Populated SQLite database file
+└── Session 8/
+    ├── README.md                      # GROUP BY + HAVING documentation & query outputs
+    ├── tiffin_groups.sql              # Complete SQL script for tiffin_orders (Tasks 1 - 4)
+    ├── session_8.py                   # Automated Python test & verification script
+    ├── session_8.ipynb                # Interactive Jupyter Notebook
+    └── database/
+        └── tiffin_orders.db           # Populated SQLite database file
 ```
 
 ---
@@ -91,6 +98,7 @@ sql/
 | **[Session 5](Session%205/)** | WHERE Clause + LIKE | Boolean Operator Precedence (`AND`/`OR`), Wildcard Matching (`LIKE 'Swa%'`), Inclusive Ranges (`BETWEEN`), Set Membership (`IN`) | **Completed** |
 | **[Session 6](Session%206/)** | ORDER BY + Sorting | Ascending/Descending (`ASC`/`DESC`), Multi-Column Sorts, Pagination (`LIMIT`), Collation & Tie-Breaking | **Completed** |
 | **[Session 7](Session%207/)** | Aggregate Functions | Aggregations (`COUNT`, `AVG`, `MAX`, `MIN`, `SUM`), Categorical Grouping (`GROUP BY`), Statistical NULL Semantics | **Completed** |
+| **[Session 8](Session%208/)** | GROUP BY + HAVING | Single & Multi-Column `GROUP BY`, `HAVING` Group Filtering, `WHERE` vs `HAVING` (`february_area_report`) | **Completed** |
 
 ---
 
@@ -142,6 +150,12 @@ sql/
 - **Single-Row Extremes:** Extracted `MAX` and `MIN` metrics in a single result row for dashboard KPIs.
 - **Total Revenue Summation:** Computed total sales with `SUM(total_amount) WHERE total_amount IS NOT NULL`.
 
+### [Session 8: GROUP BY + HAVING](Session%208/)
+- **Per-Area Aggregation (`tiffin_orders`):** Summarized 8 delivery areas with `orders` (`COUNT`), `revenue_inr` (`SUM(quantity * price_inr)`), and `avg_rating` sorted descending.
+- **Multi-Column Grouping:** Grouped by `(area, meal_type)` to compute `orders`, `total_quantity`, and 1-decimal `avg_delivery_minutes` (29 rows $\le 32$).
+- **Group Filtering with `HAVING`:** Identified high-volume, slow-delivery areas (`COUNT(*) >= 30 AND AVG(delivery_minutes) > 40` -> `Bopal`, `SG Highway`, `Prahlad Nagar`).
+- **February 2026 Report (`february_area_report`):** Combined `WHERE` (pre-group February 2026 filter) with `HAVING SUM(quantity * price_inr) > 5000` (post-group aggregate filter).
+
 ---
 
 ## Getting Started & Execution
@@ -159,4 +173,5 @@ python "Session 4/session_4.py"
 python "Session 5/session_5.py"
 python "Session 6/session_6.py"
 python "Session 7/session_7.py"
+python "Session 8/session_8.py"
 ```
