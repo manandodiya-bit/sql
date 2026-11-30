@@ -76,13 +76,22 @@ sql/
     ├── session_7.ipynb                # Interactive Jupyter Notebook
     └── database/
         └── orders.db                  # Populated SQLite database file
-└── Session 8/
+├── Session 8/
     ├── README.md                      # GROUP BY + HAVING documentation & query outputs
     ├── tiffin_groups.sql              # Complete SQL script for tiffin_orders (Tasks 1 - 4)
     ├── session_8.py                   # Automated Python test & verification script
     ├── session_8.ipynb                # Interactive Jupyter Notebook
     └── database/
         └── tiffin_orders.db           # Populated SQLite database file
+└── Session 9/
+    ├── README.md                      # JOINS - Part 1 documentation & query outputs
+    ├── make_fest_seed.py              # Seed generator (random.seed(42)) & SQLite loader
+    ├── fest_seed.sql                  # Generated DDL + seed INSERT script (fest_db)
+    ├── fest_joins_part1.sql           # Tasks 2 - 4 JOIN queries (INNER, LEFT, RIGHT)
+    ├── session_9.py                   # Automated Python test & verification script
+    ├── session_9.ipynb                # Interactive Jupyter Notebook
+    └── database/
+        └── fest_db.db                 # Populated SQLite database file
 ```
 
 ---
@@ -99,6 +108,7 @@ sql/
 | **[Session 6](Session%206/)** | ORDER BY + Sorting | Ascending/Descending (`ASC`/`DESC`), Multi-Column Sorts, Pagination (`LIMIT`), Collation & Tie-Breaking | **Completed** |
 | **[Session 7](Session%207/)** | Aggregate Functions | Aggregations (`COUNT`, `AVG`, `MAX`, `MIN`, `SUM`), Categorical Grouping (`GROUP BY`), Statistical NULL Semantics | **Completed** |
 | **[Session 8](Session%208/)** | GROUP BY + HAVING | Single & Multi-Column `GROUP BY`, `HAVING` Group Filtering, `WHERE` vs `HAVING` (`february_area_report`) | **Completed** |
+| **[Session 9](Session%209/)** | JOINS - Part 1 | Seed Generation (`make_fest_seed.py`), Multi-Table `INNER JOIN`, `LEFT JOIN` & `RIGHT JOIN` Anti-Joins | **Completed** |
 
 ---
 
@@ -156,6 +166,12 @@ sql/
 - **Group Filtering with `HAVING`:** Identified high-volume, slow-delivery areas (`COUNT(*) >= 30 AND AVG(delivery_minutes) > 40` -> `Bopal`, `SG Highway`, `Prahlad Nagar`).
 - **February 2026 Report (`february_area_report`):** Combined `WHERE` (pre-group February 2026 filter) with `HAVING SUM(quantity * price_inr) > 5000` (post-group aggregate filter).
 
+### [Session 9: JOINS - Part 1](Session%209/)
+- **College Fest Seed (`make_fest_seed.py` -> `fest_seed.sql`):** Deterministic generator (`random.seed(42)`) seeding 60 students (25 with `referred_by < student_id`), 8 events, and 200 unique registrations (students 1–50, events 1–6) into `fest_db`.
+- **Multi-Table `INNER JOIN`:** Joined `registrations r`, `students s`, and `events e` for all 200 registrations.
+- **`LEFT JOIN` Anti-Join (No Subquery):** Identified the 10 unregistered students (IDs 51–60) via `WHERE r.reg_id IS NULL`.
+- **`RIGHT JOIN` Anti-Join:** Identified the 2 unregistered events (IDs 7 and 8) via `RIGHT JOIN events e ... WHERE r.reg_id IS NULL`.
+
 ---
 
 ## Getting Started & Execution
@@ -174,4 +190,5 @@ python "Session 5/session_5.py"
 python "Session 6/session_6.py"
 python "Session 7/session_7.py"
 python "Session 8/session_8.py"
+python "Session 9/session_9.py"
 ```
