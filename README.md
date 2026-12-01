@@ -132,14 +132,26 @@ sql/
 │   ├── session_14.ipynb               # Interactive Jupyter Notebook
 │   └── database/
 │       └── auto_db.db                 # Populated SQLite database file
-└── Session 15/
-    ├── README.md                      # SQL + Python Integration documentation & outputs
-    ├── sql_python_upi.ipynb           # Executed Jupyter Notebook (Tasks 1 - 4)
-    ├── session_15.py                  # Automated notebook runner & verification script
-    ├── upi_payments.db                # Generated SQLite database (2,000 rows)
-    ├── upi_report_2026-02-05.csv      # Daily parameterised report (2026-02-05)
-    ├── upi_report_2026-02-14.csv      # Daily parameterised report (2026-02-14)
-    └── upi_report_2026-02-28.csv      # Daily parameterised report (2026-02-28)
+├── Session 15/
+│   ├── README.md                      # SQL + Python Integration documentation & outputs
+│   ├── sql_python_upi.ipynb           # Executed Jupyter Notebook (Tasks 1 - 4)
+│   ├── session_15.py                  # Automated notebook runner & verification script
+│   ├── upi_payments.db                # Generated SQLite database (2,000 rows)
+│   ├── upi_report_2026-02-05.csv      # Daily parameterised report (2026-02-05)
+│   ├── upi_report_2026-02-14.csv      # Daily parameterised report (2026-02-14)
+│   └── upi_report_2026-02-28.csv      # Daily parameterised report (2026-02-28)
+└── Session 16/
+    ├── README.md                      # SQL Project - Sales Analysis documentation & outputs
+    ├── recharge_project.ipynb         # Executed Jupyter Notebook (Tasks 1 - 4)
+    ├── session_16.py                  # Automated notebook runner & verification script
+    ├── recharge.db                    # Populated SQLite database (6, 150, 1500 rows)
+    ├── plans.csv                      # Source plans seed (6 rows)
+    ├── customers.csv                  # Source customers seed (150 rows)
+    ├── sales.csv                      # Source sales seed (1,500 rows)
+    ├── monthly_channel_revenue.csv    # Monthly x channel revenue (18 rows)
+    ├── top_customers.csv              # Top 10 customers by total spend
+    ├── plan_report.csv                # Plan performance & revenue share (6 rows)
+    └── kpi_summary.csv                # Overall KPI summary (1 row)
 ```
 
 ---
@@ -163,6 +175,7 @@ sql/
 | **[Session 13](Session%2013/)** | Window Functions - Part 1 | Seed Generation (`make_auto_seed.py`), `AVG() OVER ()`, `ROW_NUMBER()` vs `RANK()` vs `DENSE_RANK()`, Partitioned Top-3 per City | **Completed** |
 | **[Session 14](Session%2014/)** | Window Functions - Part 2 | `LAG()` Day-over-Day Change, `LEAD()` Drop-Day Filter, Running Total (`SUM() OVER`), 7-Day Moving Average (`ROWS BETWEEN 6 PRECEDING AND CURRENT ROW`) | **Completed** |
 | **[Session 15](Session%2015/)** | SQL + Python Integration | `sqlite3` Batch `executemany`, Parameterised `get_payments`, Pandas `groupby` vs SQL `GROUP BY` (`np.allclose`), Parameterised Daily CSV Reports | **Completed** |
+| **[Session 16](Session%2016/)** | SQL Project – Sales Analysis | Synthetic CSV Seeds (`np.random.seed(42)`), `recharge.db` ETL (`executemany`), Monthly Channel Revenue, Dashboard CSV Pack (`top_customers`, `plan_report`, `kpi_summary`) | **Completed** |
 
 ---
 
@@ -262,6 +275,12 @@ sql/
 - **Pandas vs SQL Validation:** Compared `groupby` totals on `SUCCESS` payments against `summary_sql` using `np.allclose` (`True`).
 - **Daily CSV Reports (`daily_report`):** Exported parameterised summaries (`upi_report_2026-02-05.csv`, `upi_report_2026-02-14.csv`, `upi_report_2026-02-28.csv`) and closed the connection.
 
+### [Session 16: SQL Project – Sales Analysis](Session%2016/)
+- **Synthetic Recharge CSVs (`np.random.seed(42)`):** Generated `plans.csv` (6 plans: `99`–`2999` INR), `customers.csv` (150 customers `C001`–`C150`), and `sales.csv` (1,500 H1 2026 recharges across `App`, `Retail`, `Wallet`).
+- **Database ETL (`recharge.db`):** Loaded all three CSVs via `sqlite3` `executemany` and verified counts (`6`, `150`, `1500`).
+- **Monthly Channel Revenue:** Exported **18 rows** (`2026-01`–`2026-06` × 3 channels) to `monthly_channel_revenue.csv`.
+- **Dashboard CSV Pack:** Generated `top_customers.csv` (top 10), `plan_report.csv` (6 plans with `share_pct`), and `kpi_summary.csv` (`640,580` INR revenue, `1,500` recharges, `150` active customers, `427.05` INR avg).
+
 ---
 
 ## Getting Started & Execution
@@ -287,4 +306,5 @@ python "Session 12/session_12.py"
 python "Session 13/session_13.py"
 python "Session 14/session_14.py"
 python "Session 15/session_15.py"
+python "Session 16/session_16.py"
 ```
