@@ -92,13 +92,22 @@ sql/
 │   ├── session_9.ipynb                # Interactive Jupyter Notebook
 │   └── database/
 │       └── fest_db.db                 # Populated SQLite database file
-└── Session 10/
-    ├── README.md                      # JOINS - Part 2 documentation & query outputs
-    ├── fest_joins_part2.sql           # Tasks 1 - 4 JOIN queries (SELF, Multi-Join, Duplicates, FULL)
-    ├── session_10.py                  # Automated Python test & verification script
-    ├── session_10.ipynb               # Interactive Jupyter Notebook
+├── Session 10/
+│   ├── README.md                      # JOINS - Part 2 documentation & query outputs
+│   ├── fest_joins_part2.sql           # Tasks 1 - 4 JOIN queries (SELF, Multi-Join, Duplicates, FULL)
+│   ├── session_10.py                  # Automated Python test & verification script
+│   ├── session_10.ipynb               # Interactive Jupyter Notebook
+│   └── database/
+│       └── fest_db.db                 # Populated SQLite database file
+└── Session 11/
+    ├── README.md                      # Subqueries documentation & query outputs
+    ├── make_society_seed.py           # Seed generator (random.seed(42)) & SQLite loader
+    ├── society_seed.sql               # Generated DDL + seed INSERT script (society_db)
+    ├── society_subqueries.sql         # Tasks 2 - 4 subquery queries (WHERE, IN+HAVING, SELECT)
+    ├── session_11.py                  # Automated Python test & verification script
+    ├── session_11.ipynb               # Interactive Jupyter Notebook
     └── database/
-        └── fest_db.db                 # Populated SQLite database file
+        └── society_db.db              # Populated SQLite database file
 ```
 
 ---
@@ -117,6 +126,7 @@ sql/
 | **[Session 8](Session%208/)** | GROUP BY + HAVING | Single & Multi-Column `GROUP BY`, `HAVING` Group Filtering, `WHERE` vs `HAVING` (`february_area_report`) | **Completed** |
 | **[Session 9](Session%209/)** | JOINS - Part 1 | Seed Generation (`make_fest_seed.py`), Multi-Table `INNER JOIN`, `LEFT JOIN` & `RIGHT JOIN` Anti-Joins | **Completed** |
 | **[Session 10](Session%2010/)** | JOINS - Part 2 | `SELF JOIN` (`students`), Multi-Join + `LEFT JOIN` Referrer, Duplicate Detection (`HAVING COUNT(*) > 1`), Portable `FULL JOIN` (`UNION`) | **Completed** |
+| **[Session 11](Session%2011/)** | Subqueries | Seed Generation (`make_society_seed.py`), Scalar `WHERE` Subquery, Nested `IN` + `HAVING` Subquery, Correlated `SELECT` Subquery | **Completed** |
 
 ---
 
@@ -186,6 +196,12 @@ sql/
 - **Duplicate Registration Detection:** Inserted 5 duplicate registrations (`reg_id` 201–205) and isolated all 5 repeated pairs (`times_registered = 2`) via `GROUP BY ... HAVING COUNT(*) > 1`.
 - **Portable `FULL JOIN` (`UNION`):** Combined `LEFT JOIN` and `RIGHT JOIN` via `UNION` (MySQL, PostgreSQL & SQLite 3.39+ compatible) returning 215 rows (205 registrations + 10 unregistered students).
 
+### [Session 11: Subqueries](Session%2011/)
+- **Housing Society Seed (`make_society_seed.py` -> `society_seed.sql`):** Deterministic generator (`random.seed(42)`) seeding 50 flats (towers A–D, 1–3 BHK) and 600 monthly meter readings across 2025 (`units_kwh` 40–600 scaling by BHK, `bill_inr = units_kwh * 7.5`) into `society_db`.
+- **Scalar `WHERE` Subquery:** Returned 281 readings above the overall average (`292.725` kWh).
+- **Nested `IN` + `HAVING` Subquery:** Isolated the 25 flats whose yearly bill exceeds the average yearly bill per flat (`26,345.25` INR).
+- **Correlated `SELECT` Subquery:** Computed each flat's yearly `total_units`, verifying all 50 values sum to `175,635` (matching `SUM(units_kwh)`).
+
 ---
 
 ## Getting Started & Execution
@@ -206,4 +222,5 @@ python "Session 7/session_7.py"
 python "Session 8/session_8.py"
 python "Session 9/session_9.py"
 python "Session 10/session_10.py"
+python "Session 11/session_11.py"
 ```
