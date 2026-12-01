@@ -99,13 +99,21 @@ sql/
 │   ├── session_10.ipynb               # Interactive Jupyter Notebook
 │   └── database/
 │       └── fest_db.db                 # Populated SQLite database file
-└── Session 11/
-    ├── README.md                      # Subqueries documentation & query outputs
-    ├── make_society_seed.py           # Seed generator (random.seed(42)) & SQLite loader
-    ├── society_seed.sql               # Generated DDL + seed INSERT script (society_db)
-    ├── society_subqueries.sql         # Tasks 2 - 4 subquery queries (WHERE, IN+HAVING, SELECT)
-    ├── session_11.py                  # Automated Python test & verification script
-    ├── session_11.ipynb               # Interactive Jupyter Notebook
+├── Session 11/
+│   ├── README.md                      # Subqueries documentation & query outputs
+│   ├── make_society_seed.py           # Seed generator (random.seed(42)) & SQLite loader
+│   ├── society_seed.sql               # Generated DDL + seed INSERT script (society_db)
+│   ├── society_subqueries.sql         # Tasks 2 - 4 subquery queries (WHERE, IN+HAVING, SELECT)
+│   ├── session_11.py                  # Automated Python test & verification script
+│   ├── session_11.ipynb               # Interactive Jupyter Notebook
+│   └── database/
+│       └── society_db.db              # Populated SQLite database file
+└── Session 12/
+    ├── README.md                      # CTE (WITH Clause) documentation & query outputs
+    ├── society_cte.sql                # Tasks 1 - 3 CTE queries (single, dual, recursive)
+    ├── society_cte_report.sql         # Task 4 top-5 tower share CTE report
+    ├── session_12.py                  # Automated Python test & verification script
+    ├── session_12.ipynb               # Interactive Jupyter Notebook
     └── database/
         └── society_db.db              # Populated SQLite database file
 ```
@@ -127,6 +135,7 @@ sql/
 | **[Session 9](Session%209/)** | JOINS - Part 1 | Seed Generation (`make_fest_seed.py`), Multi-Table `INNER JOIN`, `LEFT JOIN` & `RIGHT JOIN` Anti-Joins | **Completed** |
 | **[Session 10](Session%2010/)** | JOINS - Part 2 | `SELF JOIN` (`students`), Multi-Join + `LEFT JOIN` Referrer, Duplicate Detection (`HAVING COUNT(*) > 1`), Portable `FULL JOIN` (`UNION`) | **Completed** |
 | **[Session 11](Session%2011/)** | Subqueries | Seed Generation (`make_society_seed.py`), Scalar `WHERE` Subquery, Nested `IN` + `HAVING` Subquery, Correlated `SELECT` Subquery | **Completed** |
+| **[Session 12](Session%2012/)** | CTE (WITH Clause) | Single CTE (`flat_totals`), Dual CTE + `CROSS JOIN` (`tower_totals`, `grand_total`), `WITH RECURSIVE` Months, Top-5 Report (`society_cte_report.sql`) | **Completed** |
 
 ---
 
@@ -202,6 +211,12 @@ sql/
 - **Nested `IN` + `HAVING` Subquery:** Isolated the 25 flats whose yearly bill exceeds the average yearly bill per flat (`26,345.25` INR).
 - **Correlated `SELECT` Subquery:** Computed each flat's yearly `total_units`, verifying all 50 values sum to `175,635` (matching `SUM(units_kwh)`).
 
+### [Session 12: CTE (WITH Clause)](Session%2012/)
+- **Single CTE (`flat_totals`):** Filtered flats whose yearly bill exceeds average `total_bill`, returning the exact 25 flats from Session 11.
+- **Multiple CTEs (`tower_totals`, `grand_total`):** Joined per-tower totals with `CROSS JOIN grand_total` to compute 1-decimal `share_pct` across towers A–D (summing to `100.0%`).
+- **Recursive CTE (`WITH RECURSIVE months`):** Generated months `1`–`12` (`WHERE m < 12`) and joined to `meter_readings` for all 12 monthly totals.
+- **CTE Report (`society_cte_report.sql`):** Combined `flat_totals` and `tower_totals` CTEs (no window functions) to return the top 5 flats by share of their own tower's units.
+
 ---
 
 ## Getting Started & Execution
@@ -223,4 +238,5 @@ python "Session 8/session_8.py"
 python "Session 9/session_9.py"
 python "Session 10/session_10.py"
 python "Session 11/session_11.py"
+python "Session 12/session_12.py"
 ```
