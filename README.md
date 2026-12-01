@@ -83,13 +83,20 @@ sql/
     ├── session_8.ipynb                # Interactive Jupyter Notebook
     └── database/
         └── tiffin_orders.db           # Populated SQLite database file
-└── Session 9/
-    ├── README.md                      # JOINS - Part 1 documentation & query outputs
-    ├── make_fest_seed.py              # Seed generator (random.seed(42)) & SQLite loader
-    ├── fest_seed.sql                  # Generated DDL + seed INSERT script (fest_db)
-    ├── fest_joins_part1.sql           # Tasks 2 - 4 JOIN queries (INNER, LEFT, RIGHT)
-    ├── session_9.py                   # Automated Python test & verification script
-    ├── session_9.ipynb                # Interactive Jupyter Notebook
+├── Session 9/
+│   ├── README.md                      # JOINS - Part 1 documentation & query outputs
+│   ├── make_fest_seed.py              # Seed generator (random.seed(42)) & SQLite loader
+│   ├── fest_seed.sql                  # Generated DDL + seed INSERT script (fest_db)
+│   ├── fest_joins_part1.sql           # Tasks 2 - 4 JOIN queries (INNER, LEFT, RIGHT)
+│   ├── session_9.py                   # Automated Python test & verification script
+│   ├── session_9.ipynb                # Interactive Jupyter Notebook
+│   └── database/
+│       └── fest_db.db                 # Populated SQLite database file
+└── Session 10/
+    ├── README.md                      # JOINS - Part 2 documentation & query outputs
+    ├── fest_joins_part2.sql           # Tasks 1 - 4 JOIN queries (SELF, Multi-Join, Duplicates, FULL)
+    ├── session_10.py                  # Automated Python test & verification script
+    ├── session_10.ipynb               # Interactive Jupyter Notebook
     └── database/
         └── fest_db.db                 # Populated SQLite database file
 ```
@@ -109,6 +116,7 @@ sql/
 | **[Session 7](Session%207/)** | Aggregate Functions | Aggregations (`COUNT`, `AVG`, `MAX`, `MIN`, `SUM`), Categorical Grouping (`GROUP BY`), Statistical NULL Semantics | **Completed** |
 | **[Session 8](Session%208/)** | GROUP BY + HAVING | Single & Multi-Column `GROUP BY`, `HAVING` Group Filtering, `WHERE` vs `HAVING` (`february_area_report`) | **Completed** |
 | **[Session 9](Session%209/)** | JOINS - Part 1 | Seed Generation (`make_fest_seed.py`), Multi-Table `INNER JOIN`, `LEFT JOIN` & `RIGHT JOIN` Anti-Joins | **Completed** |
+| **[Session 10](Session%2010/)** | JOINS - Part 2 | `SELF JOIN` (`students`), Multi-Join + `LEFT JOIN` Referrer, Duplicate Detection (`HAVING COUNT(*) > 1`), Portable `FULL JOIN` (`UNION`) | **Completed** |
 
 ---
 
@@ -172,6 +180,12 @@ sql/
 - **`LEFT JOIN` Anti-Join (No Subquery):** Identified the 10 unregistered students (IDs 51–60) via `WHERE r.reg_id IS NULL`.
 - **`RIGHT JOIN` Anti-Join:** Identified the 2 unregistered events (IDs 7 and 8) via `RIGHT JOIN events e ... WHERE r.reg_id IS NULL`.
 
+### [Session 10: JOINS - Part 2](Session%2010/)
+- **`SELF JOIN` on `students`:** Joined `students s` to `students ref` on `s.referred_by = ref.student_id` (25 rows matching non-NULL `referred_by` count).
+- **Multiple Join with Optional Referrer:** Joined `registrations`, `students`, `events`, and `LEFT JOIN students ref` for all 200 registrations while retaining unreferred students.
+- **Duplicate Registration Detection:** Inserted 5 duplicate registrations (`reg_id` 201–205) and isolated all 5 repeated pairs (`times_registered = 2`) via `GROUP BY ... HAVING COUNT(*) > 1`.
+- **Portable `FULL JOIN` (`UNION`):** Combined `LEFT JOIN` and `RIGHT JOIN` via `UNION` (MySQL, PostgreSQL & SQLite 3.39+ compatible) returning 215 rows (205 registrations + 10 unregistered students).
+
 ---
 
 ## Getting Started & Execution
@@ -191,4 +205,5 @@ python "Session 6/session_6.py"
 python "Session 7/session_7.py"
 python "Session 8/session_8.py"
 python "Session 9/session_9.py"
+python "Session 10/session_10.py"
 ```
