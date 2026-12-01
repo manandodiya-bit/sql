@@ -152,15 +152,24 @@ sql/
 │   ├── top_customers.csv              # Top 10 customers by total spend
 │   ├── plan_report.csv                # Plan performance & revenue share (6 rows)
 │   └── kpi_summary.csv                # Overall KPI summary (1 row)
-└── Session 17/
-    ├── README.md                      # SQL Project - HR Analysis documentation & outputs
-    ├── make_hr_seed.py                # Seed generator (random.seed(42)) & SQLite loader
-    ├── hr_seed.sql                    # Generated DDL + seed INSERT script (nbfc_hr)
-    ├── hr_insights.sql                # Tasks 2 - 4 HR analysis queries
-    ├── session_17.py                  # Automated Python test & verification script
-    ├── session_17.ipynb               # Interactive Jupyter Notebook
+├── Session 17/
+│   ├── README.md                      # SQL Project - HR Analysis documentation & outputs
+│   ├── make_hr_seed.py                # Seed generator (random.seed(42)) & SQLite loader
+│   ├── hr_seed.sql                    # Generated DDL + seed INSERT script (nbfc_hr)
+│   ├── hr_insights.sql                # Tasks 2 - 4 HR analysis queries
+│   ├── session_17.py                  # Automated Python test & verification script
+│   ├── session_17.ipynb               # Interactive Jupyter Notebook
+│   └── database/
+│       └── nbfc_hr.db                 # Populated SQLite database file
+└── Session 18/
+    ├── README.md                      # Interview Questions + Final Revision documentation
+    ├── make_gym_seed.py               # Seed generator (random.seed(42), 1000-row batches)
+    ├── gym_seed.sql                   # Generated DDL + 20,304 INSERT rows (gym_db)
+    ├── gym_interview.sql              # Tasks 2 - 4 interview answers & EXPLAIN optimization
+    ├── session_18.py                  # Automated Python test & verification script
+    ├── session_18.ipynb               # Interactive Jupyter Notebook
     └── database/
-        └── nbfc_hr.db                 # Populated SQLite database file
+        └── gym_db.db                  # Populated SQLite database file
 ```
 
 ---
@@ -186,6 +195,7 @@ sql/
 | **[Session 15](Session%2015/)** | SQL + Python Integration | `sqlite3` Batch `executemany`, Parameterised `get_payments`, Pandas `groupby` vs SQL `GROUP BY` (`np.allclose`), Parameterised Daily CSV Reports | **Completed** |
 | **[Session 16](Session%2016/)** | SQL Project – Sales Analysis | Synthetic CSV Seeds (`np.random.seed(42)`), `recharge.db` ETL (`executemany`), Monthly Channel Revenue, Dashboard CSV Pack (`top_customers`, `plan_report`, `kpi_summary`) | **Completed** |
 | **[Session 17](Session%2017/)** | SQL Project – HR Analysis | NBFC Seed (`make_hr_seed.py`), Department Payroll Report, `DENSE_RANK()` Top-3 Salaries, Compensation-Performance Alignment Insight | **Completed** |
+| **[Session 18](Session%2018/)** | Interview Questions + Final Revision | Gym Seed (`make_gym_seed.py`), Anti-Join, 2nd-Highest `MAX`, Shared Emails, `DENSE_RANK()` Top-3 Visitors, `EXPLAIN` + `CREATE INDEX` | **Completed** |
 
 ---
 
@@ -297,6 +307,12 @@ sql/
 - **Top 3 Paid per Department (`DENSE_RANK`):** Ranked employees within each department and filtered ranks `1`–`3` (15 rows).
 - **Compensation-Performance Insight:** Flagged **8** employees earning `> 1.3x` department average with 2025 ratings `<= 2`.
 
+### [Session 18: Interview Questions + Final Revision](Session%2018/)
+- **Gym Seed (`make_gym_seed.py` -> `gym_seed.sql`):** Deterministic generator (`random.seed(42)`) seeding 4 plans, 300 members (5 shared-email pairs, members 261–300 never visiting), and 20,000 visits in 1,000-row batches into `gym_db`.
+- **Classic Interview Answers:** Returned **40** non-visiting members (`LEFT JOIN`), second-highest fee `3900` (`MAX` subquery without `LIMIT`/`OFFSET`), and **5** shared emails (`HAVING COUNT(*) > 1`).
+- **Window Interview Answer (`DENSE_RANK`):** Ranked top 3 visitors per plan (`13` rows due to a rank-3 tie on Plan 1).
+- **Index Optimization (`EXPLAIN`):** Demonstrated full-table `SCAN visits` switching to indexed `SEARCH visits USING INDEX idx_visits_member_id` after `CREATE INDEX` and `ANALYZE`.
+
 ---
 
 ## Getting Started & Execution
@@ -324,4 +340,5 @@ python "Session 14/session_14.py"
 python "Session 15/session_15.py"
 python "Session 16/session_16.py"
 python "Session 17/session_17.py"
+python "Session 18/session_18.py"
 ```
