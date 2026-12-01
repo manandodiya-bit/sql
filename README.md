@@ -116,13 +116,20 @@ sql/
 │   ├── session_12.ipynb               # Interactive Jupyter Notebook
 │   └── database/
 │       └── society_db.db              # Populated SQLite database file
-└── Session 13/
-    ├── README.md                      # Window Functions - Part 1 documentation & outputs
-    ├── make_auto_seed.py              # Seed generator (random.seed(42)) & SQLite loader
-    ├── auto_seed.sql                  # Generated DDL + seed INSERT script (auto_db)
-    ├── auto_windows_part1.sql         # Tasks 2 - 4 window function queries
-    ├── session_13.py                  # Automated Python test & verification script
-    ├── session_13.ipynb               # Interactive Jupyter Notebook
+├── Session 13/
+│   ├── README.md                      # Window Functions - Part 1 documentation & outputs
+│   ├── make_auto_seed.py              # Seed generator (random.seed(42)) & SQLite loader
+│   ├── auto_seed.sql                  # Generated DDL + seed INSERT script (auto_db)
+│   ├── auto_windows_part1.sql         # Tasks 2 - 4 window function queries
+│   ├── session_13.py                  # Automated Python test & verification script
+│   ├── session_13.ipynb               # Interactive Jupyter Notebook
+│   └── database/
+│       └── auto_db.db                 # Populated SQLite database file
+└── Session 14/
+    ├── README.md                      # Window Functions - Part 2 documentation & outputs
+    ├── auto_windows_part2.sql         # Tasks 1 - 4 queries (LAG, LEAD, Running Total, MA7)
+    ├── session_14.py                  # Automated Python test & verification script
+    ├── session_14.ipynb               # Interactive Jupyter Notebook
     └── database/
         └── auto_db.db                 # Populated SQLite database file
 ```
@@ -146,6 +153,7 @@ sql/
 | **[Session 11](Session%2011/)** | Subqueries | Seed Generation (`make_society_seed.py`), Scalar `WHERE` Subquery, Nested `IN` + `HAVING` Subquery, Correlated `SELECT` Subquery | **Completed** |
 | **[Session 12](Session%2012/)** | CTE (WITH Clause) | Single CTE (`flat_totals`), Dual CTE + `CROSS JOIN` (`tower_totals`, `grand_total`), `WITH RECURSIVE` Months, Top-5 Report (`society_cte_report.sql`) | **Completed** |
 | **[Session 13](Session%2013/)** | Window Functions - Part 1 | Seed Generation (`make_auto_seed.py`), `AVG() OVER ()`, `ROW_NUMBER()` vs `RANK()` vs `DENSE_RANK()`, Partitioned Top-3 per City | **Completed** |
+| **[Session 14](Session%2014/)** | Window Functions - Part 2 | `LAG()` Day-over-Day Change, `LEAD()` Drop-Day Filter, Running Total (`SUM() OVER`), 7-Day Moving Average (`ROWS BETWEEN 6 PRECEDING AND CURRENT ROW`) | **Completed** |
 
 ---
 
@@ -233,6 +241,12 @@ sql/
 - **Ranking Comparison (`ROW_NUMBER`, `RANK`, `DENSE_RANK`):** Listed the 15 longest trips showing sequential `row_num` (tie-broken by `trip_id`) alongside tied `rnk` and `dense_rnk`.
 - **Partitioned Top-N (`PARTITION BY city`):** Ranked drivers within each city using two CTEs and filtered `city_rank <= 3` to return 12 rows (4 cities × 3 drivers).
 
+### [Session 14: Window Functions - Part 2](Session%2014/)
+- **`LAG()` Day-over-Day Change:** Computed `prev_day_fare` and `change_inr` across the first 15 days from the `daily` CTE (day 1 = `NULL`).
+- **`LEAD()` Drop-Day Filter:** Identified all **18** days where `next_day_fare < 0.85 * total_fare_inr`.
+- **Running Total (`SUM(total_fare_inr) OVER`):** Accumulated daily fares over all 90 days, matching `SELECT SUM(fare_inr) FROM trips` (`193,530` INR).
+- **Combined 90-Row Daily Report:** Included `prev_day_fare`, `next_day_fare`, `cumulative_fare_inr`, and a 7-day moving average `ma7_fare_inr` (`ROWS BETWEEN 6 PRECEDING AND CURRENT ROW`).
+
 ---
 
 ## Getting Started & Execution
@@ -256,4 +270,5 @@ python "Session 10/session_10.py"
 python "Session 11/session_11.py"
 python "Session 12/session_12.py"
 python "Session 13/session_13.py"
+python "Session 14/session_14.py"
 ```
