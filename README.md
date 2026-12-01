@@ -108,14 +108,23 @@ sql/
 │   ├── session_11.ipynb               # Interactive Jupyter Notebook
 │   └── database/
 │       └── society_db.db              # Populated SQLite database file
-└── Session 12/
-    ├── README.md                      # CTE (WITH Clause) documentation & query outputs
-    ├── society_cte.sql                # Tasks 1 - 3 CTE queries (single, dual, recursive)
-    ├── society_cte_report.sql         # Task 4 top-5 tower share CTE report
-    ├── session_12.py                  # Automated Python test & verification script
-    ├── session_12.ipynb               # Interactive Jupyter Notebook
+├── Session 12/
+│   ├── README.md                      # CTE (WITH Clause) documentation & query outputs
+│   ├── society_cte.sql                # Tasks 1 - 3 CTE queries (single, dual, recursive)
+│   ├── society_cte_report.sql         # Task 4 top-5 tower share CTE report
+│   ├── session_12.py                  # Automated Python test & verification script
+│   ├── session_12.ipynb               # Interactive Jupyter Notebook
+│   └── database/
+│       └── society_db.db              # Populated SQLite database file
+└── Session 13/
+    ├── README.md                      # Window Functions - Part 1 documentation & outputs
+    ├── make_auto_seed.py              # Seed generator (random.seed(42)) & SQLite loader
+    ├── auto_seed.sql                  # Generated DDL + seed INSERT script (auto_db)
+    ├── auto_windows_part1.sql         # Tasks 2 - 4 window function queries
+    ├── session_13.py                  # Automated Python test & verification script
+    ├── session_13.ipynb               # Interactive Jupyter Notebook
     └── database/
-        └── society_db.db              # Populated SQLite database file
+        └── auto_db.db                 # Populated SQLite database file
 ```
 
 ---
@@ -136,6 +145,7 @@ sql/
 | **[Session 10](Session%2010/)** | JOINS - Part 2 | `SELF JOIN` (`students`), Multi-Join + `LEFT JOIN` Referrer, Duplicate Detection (`HAVING COUNT(*) > 1`), Portable `FULL JOIN` (`UNION`) | **Completed** |
 | **[Session 11](Session%2011/)** | Subqueries | Seed Generation (`make_society_seed.py`), Scalar `WHERE` Subquery, Nested `IN` + `HAVING` Subquery, Correlated `SELECT` Subquery | **Completed** |
 | **[Session 12](Session%2012/)** | CTE (WITH Clause) | Single CTE (`flat_totals`), Dual CTE + `CROSS JOIN` (`tower_totals`, `grand_total`), `WITH RECURSIVE` Months, Top-5 Report (`society_cte_report.sql`) | **Completed** |
+| **[Session 13](Session%2013/)** | Window Functions - Part 1 | Seed Generation (`make_auto_seed.py`), `AVG() OVER ()`, `ROW_NUMBER()` vs `RANK()` vs `DENSE_RANK()`, Partitioned Top-3 per City | **Completed** |
 
 ---
 
@@ -217,6 +227,12 @@ sql/
 - **Recursive CTE (`WITH RECURSIVE months`):** Generated months `1`–`12` (`WHERE m < 12`) and joined to `meter_readings` for all 12 monthly totals.
 - **CTE Report (`society_cte_report.sql`):** Combined `flat_totals` and `tower_totals` CTEs (no window functions) to return the top 5 flats by share of their own tower's units.
 
+### [Session 13: Window Functions - Part 1](Session%2013/)
+- **Auto-Rickshaw Trips Seed (`make_auto_seed.py` -> `auto_seed.sql`):** Deterministic generator (`random.seed(42)`) seeding 30 drivers (`Driver_01`–`Driver_30` split `8, 8, 7, 7` across Ahmedabad, Surat, Vadodara, Rajkot) and 900 trips (`2026-01-01`–`2026-03-31`, `distance_km` 1–25, `fare_inr = 30 + 14 * distance_km`) into `auto_db`.
+- **Window Aggregate (`AVG(fare_inr) OVER ()`):** Compared the 20 most expensive trips against the all-900 average (`215.03` INR).
+- **Ranking Comparison (`ROW_NUMBER`, `RANK`, `DENSE_RANK`):** Listed the 15 longest trips showing sequential `row_num` (tie-broken by `trip_id`) alongside tied `rnk` and `dense_rnk`.
+- **Partitioned Top-N (`PARTITION BY city`):** Ranked drivers within each city using two CTEs and filtered `city_rank <= 3` to return 12 rows (4 cities × 3 drivers).
+
 ---
 
 ## Getting Started & Execution
@@ -239,4 +255,5 @@ python "Session 9/session_9.py"
 python "Session 10/session_10.py"
 python "Session 11/session_11.py"
 python "Session 12/session_12.py"
+python "Session 13/session_13.py"
 ```
