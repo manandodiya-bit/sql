@@ -125,13 +125,21 @@ sql/
 │   ├── session_13.ipynb               # Interactive Jupyter Notebook
 │   └── database/
 │       └── auto_db.db                 # Populated SQLite database file
-└── Session 14/
-    ├── README.md                      # Window Functions - Part 2 documentation & outputs
-    ├── auto_windows_part2.sql         # Tasks 1 - 4 queries (LAG, LEAD, Running Total, MA7)
-    ├── session_14.py                  # Automated Python test & verification script
-    ├── session_14.ipynb               # Interactive Jupyter Notebook
-    └── database/
-        └── auto_db.db                 # Populated SQLite database file
+├── Session 14/
+│   ├── README.md                      # Window Functions - Part 2 documentation & outputs
+│   ├── auto_windows_part2.sql         # Tasks 1 - 4 queries (LAG, LEAD, Running Total, MA7)
+│   ├── session_14.py                  # Automated Python test & verification script
+│   ├── session_14.ipynb               # Interactive Jupyter Notebook
+│   └── database/
+│       └── auto_db.db                 # Populated SQLite database file
+└── Session 15/
+    ├── README.md                      # SQL + Python Integration documentation & outputs
+    ├── sql_python_upi.ipynb           # Executed Jupyter Notebook (Tasks 1 - 4)
+    ├── session_15.py                  # Automated notebook runner & verification script
+    ├── upi_payments.db                # Generated SQLite database (2,000 rows)
+    ├── upi_report_2026-02-05.csv      # Daily parameterised report (2026-02-05)
+    ├── upi_report_2026-02-14.csv      # Daily parameterised report (2026-02-14)
+    └── upi_report_2026-02-28.csv      # Daily parameterised report (2026-02-28)
 ```
 
 ---
@@ -154,6 +162,7 @@ sql/
 | **[Session 12](Session%2012/)** | CTE (WITH Clause) | Single CTE (`flat_totals`), Dual CTE + `CROSS JOIN` (`tower_totals`, `grand_total`), `WITH RECURSIVE` Months, Top-5 Report (`society_cte_report.sql`) | **Completed** |
 | **[Session 13](Session%2013/)** | Window Functions - Part 1 | Seed Generation (`make_auto_seed.py`), `AVG() OVER ()`, `ROW_NUMBER()` vs `RANK()` vs `DENSE_RANK()`, Partitioned Top-3 per City | **Completed** |
 | **[Session 14](Session%2014/)** | Window Functions - Part 2 | `LAG()` Day-over-Day Change, `LEAD()` Drop-Day Filter, Running Total (`SUM() OVER`), 7-Day Moving Average (`ROWS BETWEEN 6 PRECEDING AND CURRENT ROW`) | **Completed** |
+| **[Session 15](Session%2015/)** | SQL + Python Integration | `sqlite3` Batch `executemany`, Parameterised `get_payments`, Pandas `groupby` vs SQL `GROUP BY` (`np.allclose`), Parameterised Daily CSV Reports | **Completed** |
 
 ---
 
@@ -247,6 +256,12 @@ sql/
 - **Running Total (`SUM(total_fare_inr) OVER`):** Accumulated daily fares over all 90 days, matching `SELECT SUM(fare_inr) FROM trips` (`193,530` INR).
 - **Combined 90-Row Daily Report:** Included `prev_day_fare`, `next_day_fare`, `cumulative_fare_inr`, and a 7-day moving average `ma7_fare_inr` (`ROWS BETWEEN 6 PRECEDING AND CURRENT ROW`).
 
+### [Session 15: SQL + Python Integration](Session%2015/)
+- **UPI Database (`sql_python_upi.ipynb` -> `upi_payments.db`):** Built `payments` and inserted 2,000 rows (`random.seed(42)`) via `executemany` with `?` placeholders (398 flagged above `20,000` INR).
+- **Parameterised Lookup (`get_payments`):** Used `cursor.execute(sql, params)` without f-strings or concatenation (`('Fuel', 5000)` -> 297, `('Groceries', 10000)` -> 227, `('Bills', 20000)` -> 80).
+- **Pandas vs SQL Validation:** Compared `groupby` totals on `SUCCESS` payments against `summary_sql` using `np.allclose` (`True`).
+- **Daily CSV Reports (`daily_report`):** Exported parameterised summaries (`upi_report_2026-02-05.csv`, `upi_report_2026-02-14.csv`, `upi_report_2026-02-28.csv`) and closed the connection.
+
 ---
 
 ## Getting Started & Execution
@@ -271,4 +286,5 @@ python "Session 11/session_11.py"
 python "Session 12/session_12.py"
 python "Session 13/session_13.py"
 python "Session 14/session_14.py"
+python "Session 15/session_15.py"
 ```
